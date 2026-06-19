@@ -1,0 +1,20 @@
+# Entornos virtuales (No queremos subir gigas de librerías de Python)
+venv/
+.venv/
+env/
+ENV/
+
+# Archivos de configuración con claves secretas (¡Por seguridad!)
+.env
+
+# Archivos de la Base de Datos local
+db.sqlite3
+
+# Archivos temporales de Python y Django
+*.pyc
+__pycache__/
+.DS_Store
+Thumbs.db
+
+# Carpetas de entorno de Docker locales (si las hubiera)
+.docker/

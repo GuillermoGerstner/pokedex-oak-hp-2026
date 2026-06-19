@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Laboratorio del Profesor Oak - Pokedex</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background-color: #f8f9fa;
+      }
+      .navbar-pokemon {
+        background-color: #ef5350;
+      } /* Rojo Pokedex */
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-pokemon navbar-dark mb-4 shadow-sm">
+      <div class="container">
+        <span class="navbar-brand mb-0 h1"
+          >🧬 Laboratorio del Profesor Oak - Infraestructura Pokedex</span
+        >
+      </div>
+    </nav>
+
+    <div class="container">
+      <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title mb-3">Filtros de Análisis Científico</h5>
+          <div class="d-flex flex-wrap gap-2">
+            <a
+              href="?filtrar_por="
+              class="btn btn-outline-secondary {% if not filtro_actual %}active{% endif %}"
+            >
+              Ver Todos (Primeros 50)
+            </a>
+            <a
+              href="?filtrar_por=peso"
+              class="btn btn-outline-primary {% if filtro_actual == 'peso' %}active{% endif %}"
+            >
+              ⚖️ Filtro de Peso (30 < Peso < 80)
+            </a>
+            <a
+              href="?filtrar_por=grass"
+              class="btn btn-outline-success {% if filtro_actual == 'grass' %}active{% endif %}"
+            >
+              🌿 Filtro de Tipo (Grass)
+            </a>
+            <a
+              href="?filtrar_por=combined"
+              class="btn btn-outline-warning {% if filtro_actual == 'combined' %}active{% endif %}"
+            >
+              🌪️ Filtro Combinado (Flying & Altura > 10)
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card shadow-sm">
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-hover table-striped mb-0">
+              <thead class="table-dark">
+                <tr>
+                  <th>ID</th>
+                  <th>Nombre Real</th>
+                  <th>Nombre Invertido (Transformación)</th>
+                  <th>HP</th>
+                  <th>Tipo(s)</th>
+                  <th>Altura</th>
+                  <th>Peso</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for pokemon in pokemons %}
+                <tr>
+                  <td><strong>#{{ pokemon.poke_id }}</strong></td>
+                  <td class="text-capitalize">{{ pokemon.nombre }}</td>
+                  <td class="text-capitalize text-muted">
+                    <code>{{ pokemon.nombre_invertido }}</code>
+                  </td>
+                  <td>
+                    <span class="badge bg-danger">{{ pokemon.hp }} HP</span>
+                  </td>
+                  <td>
+                    <span class="badge bg-secondary text-capitalize"
+                      >{{ pokemon.tipos }}</span
+                    >
+                  </td>
+                  <td>{{ pokemon.altura }} dm</td>
+                  <td>{{ pokemon.peso }} hg</td>
+                </tr>
+                {% empty %}
+                <tr>
+                  <td colspan="7" class="text-center py-4 text-muted">
+                    No se encontraron Pokémon con los filtros seleccionados.
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <footer class="text-center my-5 text-muted small">
+        <p>
+          Sistema de persistencia de datos local desarrollado para el Profesor
+          Oak. Pruebas Técnicas 2026.
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>
